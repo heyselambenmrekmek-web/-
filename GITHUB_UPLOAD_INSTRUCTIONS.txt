@@ -1,0 +1,16 @@
+BREAD MOTION - GITHUB ACTIONS REBUILD PACKAGE
+
+The ZIP entries are arranged directly at the repository root.
+
+For the GitHub Actions workflow to run, these exact paths must exist in the repository:
+- .github/workflows/build.yml
+- build.gradle
+- settings.gradle
+- gradle.properties
+- src/main/...
+
+Upload/replace the CONTENTS of this ZIP at the ROOT of your repository. Do not put them inside another BreadMotion folder. In particular, GitHub will not detect a workflow stored at BreadMotion/.github/workflows/build.yml; it must be .github/workflows/build.yml.
+
+The workflow sets up Temurin Java 25 and explicitly installs Gradle 9.9.3. It then prints the Java and Gradle versions before building, so if it fails, the log will show whether the command was installed.
+
+The package is source code, not a prebuilt JAR. A real Minecraft 26.3 Gradle build and in-game test have NOT been run in this environment.
